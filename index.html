@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Andressa Rodrigues</title>
+<meta name="theme-color" content="#a80f4c">
+<meta name="claude:search" content="Agendamento de serviços de cílios, com escolha de serviços, calendário e horários. Uma área separada mostra a agenda, os dias de atendimento e um resumo. Visual branco, rosa e dourado.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--rosa:#b4546f;--claro:#fbeef1;--ouro:#b08d4a;--t:#35282c}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--t);font:15px/1.5 Jost,system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:20px 18px 40px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;margin:0}h1{font-size:32px;line-height:1.1}h2{font-size:25px;margin:6px 0 14px}h3{font-size:20px;margin:22px 0 10px;border-bottom:1px solid #eadfc6}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #ecd5db;background:#fff;color:var(--t);border-radius:12px;padding:10px 12px}
+button:disabled{opacity:.35;cursor:default}
+.sel{background:var(--rosa)!important;border-color:var(--rosa)!important;color:#fff!important}
+.main{display:block;width:100%;background:var(--rosa);color:#fff;border:0;font-weight:600;text-align:center;text-decoration:none;margin-top:12px;padding:14px}
+.wa{background:#176b45}.link{border:0;background:none;text-decoration:underline;color:#7d6a70;font-size:13px}
+.center{text-align:center}.logo{width:110px;height:110px;border:1.5px dashed var(--ouro);border-radius:50%;display:grid;place-items:center;margin:8px auto 14px;color:var(--ouro);font-size:12px}
+.tag{color:var(--ouro);letter-spacing:.2em;font-size:11px}
+.item{display:flex;justify-content:space-between;gap:10px;width:100%;margin-bottom:8px;text-align:left;border:1px solid #ecd5db;border-radius:12px;padding:10px 12px}
+.item small{display:block}.sel small{color:#fff}small{color:#7d6a70}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.cal button{padding:9px 0}
+.mes{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.two{display:flex;gap:8px}.two>*{flex:1;min-width:0}
+input,select{width:100%;font:inherit;padding:11px;border:1px solid #ecd5db;border-radius:12px;margin-bottom:8px;background:#fff;color:var(--t)}
+.card{background:var(--claro);border-radius:14px;padding:14px;margin-bottom:10px}
+.veu{position:fixed;inset:0;background:#35282c80;display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.folha{background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px 18px 26px;max-height:75vh;overflow:auto}
+[hidden]{display:none!important}
+
+:root{--rosa:#d6336c;--vinho:#4a1430;--claro:#fff0f5}
+body{background:radial-gradient(circle at 0 0,#ffc2d9 0,transparent 45%),radial-gradient(circle at 100% 35%,#ffd6e6 0,transparent 40%),radial-gradient(circle at 20% 100%,#ffc9dd 0,transparent 45%),#fff7fa;background-attachment:fixed;min-height:100vh}
+h3{border:0;display:flex;align-items:center;gap:10px}h3:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ouro),transparent)}
+button,.btn{transition:transform .15s,box-shadow .15s;border-radius:14px}button:active:enabled{transform:scale(.97)}
+.sel{background:linear-gradient(135deg,#ff5c97,#c2185b)!important;box-shadow:0 5px 16px #d6336c66}
+.main{border-radius:40px;background:#c2185b;box-shadow:0 8px 26px #d6336c73;letter-spacing:.04em;font-size:16px}
+.main.wa{background:#176b45;animation:none}.main.link{background:none;box-shadow:none;animation:none;color:var(--vinho)}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;margin:-20px -18px 20px;padding:34px 20px 34px;border-radius:0 0 50% 50%/0 0 46px 46px;background:radial-gradient(circle at 50% 18%,#ff9cc0 0,transparent 55%),linear-gradient(160deg,#e8447f,#a80f4c);box-shadow:0 14px 40px #d6336c80}
+.hero:after{content:"";position:absolute;top:-50%;left:-60%;width:45%;height:200%;background:linear-gradient(90deg,transparent,#ffffff40,transparent);transform:rotate(18deg);animation:brilho 5s ease-in-out infinite}
+@keyframes brilho{0%,55%{left:-60%}100%{left:140%}}
+.hero .logo{background:#fff;color:var(--ouro);border:2px solid #e6c67a;box-shadow:0 0 0 6px #ffffff33,0 0 36px #fff}
+.hero .tag{color:#ffe9b8}.hero h1{font-size:36px}
+.vitrine{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arco{background:#fff;border-radius:90px 90px 18px 18px;padding:8px 8px 14px;text-align:center;box-shadow:0 8px 24px #d6336c2e;border:1px solid #f4d9a8}
+.foto{aspect-ratio:1;border-radius:80px 80px 12px 12px;background:linear-gradient(170deg,#ffd9e7,#fff0f5);display:grid;place-items:center;color:#b4546f;font-size:12px;margin-bottom:8px}
+.arco b{font:600 19px/1.1 'Cormorant Garamond',serif;display:block}.preco{color:#8a6a2b;font-weight:600}
+.item{background:#fff;align-items:center;border-radius:18px;box-shadow:0 5px 16px #d6336c1f;padding:14px}
+.item b{white-space:nowrap}.item .nm{font:600 20px/1.15 'Cormorant Garamond',serif}
+.modo{display:flex;gap:8px;margin:-2px 0 12px}.modo button{flex:1;font-size:13px;padding:7px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 20px #4a14301a;border-left:5px solid var(--rosa)}
+.alerta{background:#fff4d6;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13px}
+textarea{width:100%;font:inherit;padding:11px;border:1px solid #ecd5db;border-radius:14px;min-height:90px;margin:8px 0;background:#fff;color:var(--t)}
+details{background:#fff;border-radius:14px;padding:12px;margin:10px 0;font-size:13px}summary{cursor:pointer;font-weight:500}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:10px 0}label.ck input{width:auto;margin:4px 0 0}
+input,select{border-radius:14px}
+.painel{color:#fff;margin:-20px -18px 16px;padding:18px 18px 20px;border-radius:0 0 30px 30px;background:radial-gradient(circle at 85% 0,#ff6fa5 0,transparent 50%),linear-gradient(140deg,#2b0a1c,#7a1746);box-shadow:0 12px 30px #4a143059}
+.painel .link{color:#fff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:#ffffff1f;border:1px solid #ffffff33;border-radius:16px;padding:10px 6px;text-align:center;font-size:12px}.stats b{display:block;font-size:19px;color:#ffe3a3}
+.abas{position:sticky;top:8px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fff;border-radius:18px;padding:5px;box-shadow:0 6px 20px #4a143026}
+.abas button{border:0;padding:9px 0;font-size:13px}
+.barra{height:8px;background:#fde0eb;border-radius:8px;margin-top:6px}.barra i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#ff6fa5,#b0124f)}
+.check{width:70px;height:70px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:34px;color:#fff;background:linear-gradient(135deg,#ff5c97,#b0124f);box-shadow:0 0 0 8px #d6336c26,0 0 36px #ff6fa5}
+@media (prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+a.btn{text-decoration:none;text-align:center;display:block}
+.foto{overflow:hidden}.foto img{width:100%;height:100%;object-fit:cover}.hero .logo{overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}
+.rodape{background:#2a0c1b;color:#fff;text-align:center;margin:18px -18px -40px;padding:30px 16px 34px}
+.rodape .marca{font:600 22px 'Cormorant Garamond',serif;letter-spacing:.14em;color:#e6c67a}.rodape p{margin:10px 0 14px;font-weight:300}
+.rodape a{display:flex;justify-content:center;align-items:center;gap:9px;color:#fff;padding:7px 0;overflow-wrap:anywhere}.rodape a i{color:#e6c67a;font-size:20px;width:22px}.rodape a span{text-decoration:underline;text-underline-offset:4px}
+.rodape small{display:block;margin-top:16px;color:#b99aa8;letter-spacing:.06em}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.galeria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+</style></head><body>
+<main id="app"></main>
+<div id="veu" class="veu" hidden><div id="folha" class="folha" role="dialog"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const WHATSAPP="99984543451";
+const INSTAGRAM="https://instagram.com/studioandressarodriguesofc";
+const MAPA="https://www.google.com/maps?q=-5.487250,-47.478306";
+const SB_URL="https://rguwghegyfqkxupqaljn.supabase.co";
+const SB_KEY="sb_publishable_t3YuIg9sn-jYmbrJlZ1RSA_20cykKoe"; // chave pública; a proteção está nas regras do banco
+const FOTOS=["rimel","brasileiro","egipcio","mega","russo","fox","sobrancelha","henna","remocao"];
+// Durações são estimativas: confirmar com a Andressa. [nome, minutos, preço, descrição, manutenção, grupo]
+const S=[["Efeito Rímel",120,80,"Naturalidade: alonga os cílios sem dar volume.",55,"c"],["Volume Brasileiro",120,90,"Fios Y: volume com um toque de delicadeza.",60,"c"],["Volume Egípcio",150,110,"Fios W: mais volume, com 5 fios em cada fio natural.",80,"c"],["Mega Brasileiro",150,120,"Dois fios Y em cada fio natural para mais volume.",90,"c"],["Volume Russo",180,130,"Alongamento e volume, dramático na medida.",90,"c"],["Efeito Fox",150,130,"Curvaturas especiais para o efeito raposa, alongado.",90,"c"],["Design de sobrancelhas",30,25,"Design personalizado.",0,"s"],["Design com henna",45,40,"Design com aplicação de henna.",0,"s"],["Remoção de cílios",30,20,"Retirada com cuidado e conforto. Não removo tufos.",0,"r"]];
+const $=i=>document.getElementById(i);
+let db,CFG={dias:[1,2,3,4,5],ini:540,fim:1080,alI:720,alF:780},OC=[],AG=[],BL=[];
+const cfg=()=>CFG;
+const ok=r=>{if(r.error)throw r.error;return r.data};
+const deBanco=a=>({id:a.id,d:a.data,m:a.inicio,dur:a.dur,sv:a.servicos,val:+a.valor,nome:a.nome,fone:a.fone,tipo:a.tipo,obs:a.obs});
+async function carrega(){const [g,o]=await Promise.all([db.from("config").select("*").single(),db.rpc("ocupados")]);
+const x=ok(g);CFG={dias:x.dias,ini:x.ini,fim:x.fim,alI:x.alm_i,alF:x.alm_f};OC=ok(o)}
+async function carregaAdmin(){const desde=new Date();desde.setDate(1);
+const [a,b]=await Promise.all([db.from("agendamentos").select("*").gte("data",iso(desde)).order("data").order("inicio"),db.from("bloqueios").select("*").gte("data",iso(new Date()))]);
+AG=ok(a).map(deBanco);BL=ok(b).map(x=>({id:x.id,d:x.data,i:x.inicio,f:x.fim}));await carrega()}
+const falhou=e=>{console.error(e);folha(el("h2",{},"Não deu certo"),el("p",{},"Verifique a internet e tente de novo."),bt("Ok","main",fecha))};
+const hm=m=>String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const iso=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+const br=i=>new Date(i+"T12:00").toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"});
+const real=v=>"R$ "+v.toFixed(2).replace(".",",");
+function el(t,a,...f){const e=document.createElement(t);for(const k in a||{}){if(k in e)e[k]=a[k];else e.setAttribute(k,a[k])}e.append(...f.filter(x=>x!==null&&x!==undefined&&x!==false));return e}
+const bt=(txt,cls,fn,off)=>el("button",{type:"button",className:cls,onclick:fn,disabled:!!off},txt);
+const tela=(...f)=>{$("app").replaceChildren(...f.filter(Boolean));scrollTo(0,0)};
+const folha=(...f)=>{$("folha").replaceChildren(...f.filter(Boolean));$("veu").hidden=false};
+const fecha=()=>{$("veu").hidden=true};
+$("veu").onclick=e=>{if(e.target===$("veu"))fecha()};
+
+let c,mes;
+const zera=()=>{c={sv:[],man:{},d:null,h:null,nome:"",fone:"",tipo:"",obs:"",li:false,adm:false};mes=new Date();mes.setDate(1)};
+const itens=()=>c.sv.map(i=>({id:i,man:!!c.man[i]}));
+const dur=()=>c.sv.reduce((t,i)=>t+(c.man[i]?90:S[i][1]),0),total=()=>c.sv.reduce((t,i)=>t+(c.man[i]?S[i][4]:S[i][2]),0),lista=()=>c.sv.map(i=>S[i][0]+(c.man[i]?" (manutenção)":"")),nomes=()=>lista().join(" + ");
+
+function livres(d){const g=cfg(),n=new Date(),hoje=iso(n),r=[];
+if(d<hoje||!g.dias.includes(new Date(d+"T12:00").getDay()))return r;
+const ocup=OC.filter(o=>o.data===d).map(o=>[o.inicio,o.fim]);
+if(g.alF>g.alI)ocup.push([g.alI,g.alF]);
+for(let m=g.ini;m+dur()<=g.fim;m+=30){if(d===hoje&&m<=n.getHours()*60+n.getMinutes())continue;
+if(!ocup.some(([i,f])=>m<f&&m+dur()>i))r.push(m)}return r}
+
+const EXT=["jpg","jpg.jpeg"];
+const img=(nome,alt,sem)=>{let n=0;return el("img",{loading:"lazy",decoding:"async",src:`img/${nome}.${EXT[0]}`,alt,onerror:e=>{if(++n<EXT.length)e.target.src=`img/${nome}.${EXT[n]}`;else if(sem)e.target.replaceWith(sem);else e.target.remove()}})};
+const arco=x=>el("div",{className:"arco"},el("div",{className:"foto"},img(FOTOS[S.indexOf(x)],x[0],"Foto")),el("b",{},x[0]),el("small",{},x[3]),el("div",{className:"preco"},real(x[2])),x[4]?el("small",{},"Manutenção "+real(x[4])):null);
+const rede=(icone,t,href)=>el("a",{href,target:"_blank",rel:"noopener"},el("i",{className:icone,"aria-hidden":"true"}),el("span",{},t));
+const redes=()=>el("footer",{className:"rodape"},el("div",{className:"marca"},"ANDRESSA RODRIGUES"),el("p",{},"Studio de cílios e sobrancelhas",el("br"),"Imperatriz · Maranhão"),
+rede("fa-brands fa-instagram","@studioandressarodriguesofc",INSTAGRAM),rede("fa-brands fa-whatsapp","Fale comigo","https://wa.me/55"+WHATSAPP),rede("fa-solid fa-location-dot","Ver endereço no mapa",MAPA),el("small",{},"Sua beleza merece um tempo só seu"));
+const agendarAgora=async()=>{try{await carrega();servicos()}catch(e){falhou(e)}};
+function inicio(){zera();fecha();tela(el("div",{className:"hero"},el("div",{className:"logo"},img("logo","Logo","sua logo")),el("h1",{},"Studio Andressa Rodrigues"),el("p",{className:"tag"},"CÍLIOS E SOBRANCELHAS"),el("div",{},"Sua beleza merece um tempo só seu")),
+bt("Agendar meu horário","main",agendarAgora),
+el("h3",{},"Extensão de cílios"),el("div",{className:"vitrine"},...S.filter(x=>x[5]==="c").map(arco)),
+el("h3",{},"Sobrancelhas"),el("div",{className:"vitrine"},...S.filter(x=>x[5]==="s").map(arco)),
+el("p",{className:"center"},el("small",{},"Remoção de cílios: "+real(20))),
+el("div",{className:"galeria"},...[1,2,3,4,5,6].map(n=>img("trabalho"+n,"Trabalho do studio"))),
+bt("Agendar meu horário","main",agendarAgora),el("div",{className:"center"},bt("Entrar","link",entrar)),redes())}
+
+const voltar=fn=>bt("← Voltar","link",fn);
+function redesenha(){const y=scrollY;servicos();scrollTo(0,y)}
+function escolhe(i){if(c.sv.includes(i))c.sv=c.sv.filter(j=>j!==i);else{if(S[i][5]==="c")c.sv=c.sv.filter(j=>S[j][5]!=="c");if(S[i][5]==="s")c.sv=c.sv.filter(j=>S[j][5]!=="s");c.sv.push(i)}c.d=c.h=null;redesenha()}
+function linha(x,i){const on=c.sv.includes(i),preco=on&&c.man[i]?x[4]:x[2];
+const b=bt("","item"+(on?" sel":""),()=>escolhe(i));b.setAttribute("aria-pressed",on);b.append(el("span",{},el("span",{className:"nm"},x[0]),el("small",{},x[3])),el("b",{},real(preco)));
+if(!on||!x[4])return b;
+return el("div",{},b,el("div",{className:"modo"},...[["Colocação",false],["Manutenção",true]].map(([t,v])=>bt(t,!!c.man[i]===v?"sel":"",()=>{c.man[i]=v;c.d=c.h=null;redesenha()}))))}
+function servicos(){const grupo=(t,g)=>[el("h3",{},t),...S.map((x,i)=>x[5]===g?linha(x,i):null).filter(Boolean)];
+tela(voltar(c.adm?()=>painel("hoje"):inicio),el("div",{className:"tag"},"PASSO 1 DE 3"),el("h2",{},"Escolha os serviços"),el("p",{},el("small",{},"Pode combinar: 1 de cílios, 1 de sobrancelha e a remoção.")),
+...grupo("Cílios","c"),...grupo("Sobrancelhas","s"),...grupo("Remoção","r"),
+bt(c.sv.length?`Avançar · ${real(total())}`:"Avançar","main",certeza,!c.sv.length))}
+function certeza(){folha(el("h2",{},"Só esses procedimentos?"),el("p",{},"Você escolheu: "+nomes()+"."),el("p",{},`Total: ${real(total())} · ${dur()} min`),
+bt("Sim, continuar","main",()=>{fecha();calendario()}),bt("Quero adicionar mais","main link",fecha))}
+
+function calendario(){const y=mes.getFullYear(),m=mes.getMonth(),agora=new Date(),limite=new Date(agora.getFullYear(),agora.getMonth()+2,1);
+const cel=["D","S","T","Q","Q","S","S"].map(x=>el("small",{},x));
+for(let i=0;i<new Date(y,m,1).getDay();i++)cel.push(el("span"));
+for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const d=iso(new Date(y,m,n));cel.push(bt(String(n),d===c.d?"sel":"",()=>{c.d=d;c.h=null;calendario();horarios()},!livres(d).length))}
+tela(voltar(servicos),el("div",{className:"tag"},"PASSO 2 DE 3"),el("h2",{},"Escolha o dia"),
+el("div",{className:"mes"},bt("‹","",()=>{mes=new Date(y,m-1,1);calendario()},new Date(y,m,1)<=agora),el("b",{},mes.toLocaleDateString("pt-BR",{month:"long",year:"numeric"})),bt("›","",()=>{mes=new Date(y,m+1,1);calendario()},new Date(y,m+1,1)>=limite)),
+el("div",{className:"cal"},...cel),el("p",{},el("small",{},"Dias apagados não têm horário para o tempo escolhido ("+dur()+" min).")),
+c.h!==null&&bt(`Continuar: ${br(c.d)} às ${hm(c.h)}`,"main",dados))}
+function horarios(){folha(el("h2",{},"Horários de "+br(c.d)),el("div",{className:"grid"},...livres(c.d).map(h=>bt(hm(h),h===c.h?"sel":"",()=>{c.h=h;fecha();dados()}))),bt("Escolher outro dia","main link",fecha))}
+
+let enviando=false;
+const CONTRA="Grávidas e lactantes; cirurgia recente nos olhos; alergia a cianoacrilato ou formol; terçol, conjuntivite, ceratite bacteriana, triquíase ou blefarite; quimioterapia; tireoide ou diabetes não controlada; olho seco; glaucoma.";
+function dados(){const erro=el("div",{className:"alerta",role:"alert",hidden:true});const falha=t=>{erro.textContent=t;erro.hidden=false};
+const campo=(k,a)=>el(a.rows?"textarea":"input",{...a,value:c[k],oninput:e=>c[k]=e.target.value});
+const nova=el("input",{type:"checkbox",checked:c.tipo==="Primeira vez",onchange:e=>c.tipo=e.target.checked?"Primeira vez":"Já sou cliente"});
+const li=el("input",{type:"checkbox",checked:c.li,onchange:e=>c.li=e.target.checked});
+tela(voltar(calendario),el("div",{className:"tag"},"PASSO 3 DE 3"),el("h2",{},"Seus dados"),
+el("div",{className:"card"},el("b",{},`${br(c.d)} às ${hm(c.h)}`),el("div",{},nomes()),el("div",{className:"preco"},`${real(total())} · cerca de ${dur()} min`)),
+campo("nome",{placeholder:"Seu nome"}),campo("fone",{type:"tel",placeholder:"WhatsApp com DDD"}),el("label",{className:"ck"},nova,"É minha primeira vez no studio"),
+el("h3",{},"Observações"),campo("obs",{rows:3,maxLength:300,placeholder:"Tem alguma alergia, problema nos olhos, está grávida ou amamentando? Conte aqui."}),
+el("details",{},el("summary",{},"Contraindicações"),el("p",{},CONTRA)),
+el("details",{},el("summary",{},"Regras do studio"),el("p",{},"Tolerância de 10 minutos. Para cancelar ou remarcar, avise com 12 horas de antecedência. Se não comparecer, o próximo horário só com pagamento antecipado."),el("p",{},"Pagamento em dinheiro, Pix ou cartão (taxa de 3%)."),el("p",{},"Venha sem maquiagem e sem rímel, evite lentes e acompanhantes.")),
+c.adm?null:el("label",{className:"ck"},li,"Li as regras e as contraindicações."),el("p",{},el("small",{},"Seu nome, telefone e observações são usados apenas pelo studio para o seu atendimento.")),erro,
+bt("Confirmar agendamento","main",()=>{const n=c.nome.trim(),f=c.fone.replace(/\D/g,""),obs=c.obs.trim();
+if(!c.tipo)c.tipo="Já sou cliente";
+if(!n||f.length<10)return falha("Preencha nome e WhatsApp com DDD.");
+if(!c.adm&&!c.li)return falha("Marque que leu as regras e contraindicações.");
+enviar(n,f,obs)}))}
+async function enviar(n,f,obs){if(enviando)return;enviando=true;
+try{const r=await db.rpc("agendar",{p_data:c.d,p_inicio:c.h,p_itens:itens(),p_nome:n,p_fone:f,p_tipo:c.tipo,p_obs:obs});
+if(r.error){const m=r.error.message;
+if(m.includes("OCUPADO")||r.error.code==="23P01"){await carrega();c.h=null;calendario();folha(el("p",{},"Esse horário não está mais livre. Escolha outro."),bt("Entendi","main",fecha));return}
+if(m.includes("LIMITE")){folha(el("p",{},"Este número já tem 3 horários marcados. Fale com a gente pelo WhatsApp."),bt("Entendi","main",fecha));return}
+throw r.error}
+if(c.adm){const d=c.d;await carregaAdmin();painel(d===iso(new Date())?"hoje":"prox");aviso("Horário marcado",`${n}, ${br(d)}.`)}else pronto(n,f,obs)}
+catch(e){falhou(e)}finally{enviando=false}}
+function pronto(n,f,obs){const msg=`Olá, Andressa! Fiz um agendamento.\nNome: ${n} (${c.tipo})\nServiços: ${nomes()}\nData: ${br(c.d)} às ${hm(c.h)}\nValor: ${real(total())}\nMeu WhatsApp: ${f}`+(obs?`\nObservações: ${obs}`:"");
+tela(el("div",{className:"center"},el("div",{className:"check"},"✓"),el("h2",{},"Horário reservado!"),el("p",{},`${br(c.d)} às ${hm(c.h)}`),el("p",{},nomes()),el("p",{},"Agora é só avisar a Andressa.")),
+el("a",{className:"btn main wa",href:"https://wa.me/55"+WHATSAPP+"?text="+encodeURIComponent(msg),target:"_blank",rel:"noopener"},"Enviar aviso no WhatsApp"),bt("Voltar ao início","main link",inicio))}
+const aviso=(t,x,...mais)=>folha(el("div",{className:"center",role:"status"},el("div",{className:"check"},"✓"),el("h2",{},t),el("p",{},x)),...mais,bt("Ok","main",fecha));
+
+async function abrePainel(){await carregaAdmin();painel("hoje")}
+async function entrar(){try{const {data}=await db.auth.getSession();if(data.session){const a=await db.rpc("sou_admin");if(a.data===true)return await abrePainel()}}catch(e){return falhou(e)}
+const em=el("input",{type:"email",placeholder:"E-mail",autocomplete:"username"}),p=el("input",{type:"password",placeholder:"Senha",autocomplete:"current-password"}),e=el("small",{role:"alert"});
+const vai=async()=>{e.textContent="Entrando...";try{const r=await db.auth.signInWithPassword({email:em.value.trim(),password:p.value});
+if(r.error){const m=r.error.message;e.textContent=m==="Invalid login credentials"?"E-mail ou senha incorretos.":m==="Email not confirmed"?"E-mail não confirmado no Supabase.":m==="Email logins are disabled"?"O login por e-mail está desligado no Supabase.":"Erro no login: "+m;return}const a=await db.rpc("sou_admin");if(a.data!==true){await db.auth.signOut();e.textContent="Essa conta não tem acesso.";return}await abrePainel()}catch(x){e.textContent="Sem conexão. Tente de novo."}};
+p.onkeydown=k=>{if(k.key==="Enter")vai()};
+tela(voltar(inicio),el("h2",{},"Área da Andressa"),em,p,bt("Entrar","main",vai),e)}
+
+const dados_ag=()=>AG;
+const servs=a=>(a.sv||[a.serv]).join(" + ");
+const zapCli=(a,t,msg)=>el("a",{className:"btn",href:"https://wa.me/55"+a.fone.replace(/^55(?=\d{10})/,"")+"?text="+encodeURIComponent(msg),target:"_blank",rel:"noopener"},t);
+function cartao(a,aba){return el("div",{className:"card"},el("b",{},`${br(a.d)} · ${hm(a.m)} às ${hm(a.m+a.dur)}`),el("h2",{},a.nome),el("div",{},servs(a)),el("div",{className:"preco"},(a.val?real(a.val):"")+(a.tipo?" · "+a.tipo:"")),
+a.obs?el("div",{className:"alerta"},"⚠ Observação: "+a.obs):null,el("small",{},"WhatsApp: "+a.fone),
+el("div",{className:"two"},zapCli(a,"Lembrar",`Olá, ${a.nome}! Passando para lembrar do seu horário ${br(a.d)} às ${hm(a.m)} no Studio Andressa Rodrigues. Venha sem maquiagem e sem rímel. Até lá!`),bt("Cancelar","",()=>folha(el("h2",{},"Cancelar este horário?"),el("p",{},`${a.nome}, ${br(a.d)} às ${hm(a.m)}`),
+bt("Sim, cancelar","main",async()=>{try{ok(await db.from("agendamentos").delete().eq("id",a.id));await carregaAdmin()}catch(e){return falhou(e)}painel(aba);aviso("Horário cancelado",`${br(a.d)} às ${hm(a.m)} foi liberado. Avise a cliente:`,avisaCli(a))}),bt("Manter","main link",fecha)))))}
+const avisaCli=a=>zapCli(a,`Avisar ${a.nome} no WhatsApp`,`Olá, ${a.nome}! Precisei cancelar seu horário de ${br(a.d)} às ${hm(a.m)}. Vamos remarcar?`);
+
+function painel(aba){fecha();zera();const hoje=iso(new Date()),todos=dados_ag(),doDia=todos.filter(a=>a.d===hoje),prox=todos.filter(a=>a.d>hoje);
+const num=(v,t)=>el("div",{},el("b",{},String(v)),t);
+const topo=el("div",{className:"painel"},voltar(inicio),el("h2",{},"Olá, Andressa ✨"),el("div",{},new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})),
+el("div",{className:"stats"},num(doDia.length,"hoje"),num(prox.length,"próximos"),num("R$ "+doDia.reduce((t,a)=>t+(a.val||0),0),"previsto hoje")));
+const abas=el("div",{className:"abas"},...[["hoje","Hoje"],["prox","Próximos"],["agenda","Agenda"],["resumo","Resumo"]].map(([k,t])=>bt(t,k===aba?"sel":"",()=>painel(k))));
+let corpo=[];
+if(aba==="hoje"||aba==="prox"){const l=aba==="hoje"?doDia:prox;
+corpo=[el("h3",{},aba==="hoje"?"Atendimentos de hoje":"Próximos atendimentos"),...(l.length?l.map(a=>cartao(a,aba)):[el("p",{className:"center"},el("small",{},"Nenhum horário marcado."))]),
+bt("+ Marcar cliente","main",()=>{c.adm=true;servicos()}),bt("Atualizar","main link",async()=>{try{await carregaAdmin();painel(aba)}catch(e){falhou(e)}}),bt("Sair da conta","main link",async()=>{await db.auth.signOut();AG=[];inicio()})]}
+if(aba==="agenda")corpo=agenda();if(aba==="resumo")corpo=resumo();
+tela(topo,abas,...corpo)}
+
+function sel(v,de=360,ate=1320){const s=el("select");for(let m=de;m<=ate;m+=30)s.append(el("option",{value:m},hm(m)));s.value=v;return s}
+async function salva(v){try{const r=await db.from("config").update(v).eq("id",1).select();if(r.error||!r.data.length)throw r.error||new Error("sem acesso");await carrega();painel("agenda");aviso("Horários salvos","Sua agenda foi atualizada.")}catch(e){falhou(e)}}
+function agenda(){const g=cfg(),dias=new Set(g.dias),ini=sel(g.ini),fim=sel(g.fim),aI=sel(g.alI),aF=sel(g.alF),st=el("small",{role:"status"});
+const sem=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map((t,i)=>{const b=bt(t,dias.has(i)?"sel":"",()=>{dias.has(i)?dias.delete(i):dias.add(i);b.className=dias.has(i)?"sel":""});return b});
+const data=el("input",{type:"date",min:iso(new Date())}),bi=sel(540),bf=sel(660),er=el("small",{role:"alert"});
+function bloqueia(i,f){er.textContent="";if(!data.value||data.value<iso(new Date())){er.textContent="Escolha a data.";return}if(f<=i){er.textContent="O fim precisa ser depois do início.";return}
+const d=data.value,dia=i===0&&f===1440,quando=br(d)+(dia?", dia inteiro":`, das ${hm(i)} às ${hm(f)}`);
+folha(el("h2",{},dia?"Cancelar o dia inteiro?":"Bloquear este período?"),el("p",{},quando),
+bt("Sim, confirmar","main",async()=>{let conf;try{conf=ok(await db.rpc("bloquear",{p_data:d,p_inicio:i,p_fim:f})).map(deBanco);await carregaAdmin()}catch(e){return falhou(e)}painel("agenda");
+aviso(dia?"Dia cancelado":"Período cancelado",quando+" não aceita mais agendamentos.",...(conf.length?[el("p",{},conf.length+" horário(s) cancelado(s). Avise:"),...conf.map(avisaCli)]:[]))}),bt("Voltar","main link",fecha))}
+const bl=BL.slice().sort((a,b)=>a.d.localeCompare(b.d)||a.i-b.i);
+return[el("h3",{},"Dias que atendo"),el("div",{className:"grid"},...sem),el("h3",{},"Horário de atendimento"),
+el("div",{className:"two"},el("label",{},"Começo",ini),el("label",{},"Fim",fim)),el("div",{className:"two"},el("label",{},"Almoço de",aI),el("label",{},"até",aF)),
+bt("Salvar horários","main",()=>{if(+fim.value<=+ini.value||+aF.value<+aI.value){st.textContent="Confira os horários.";return}salva({dias:[...dias],ini:+ini.value,fim:+fim.value,alm_i:+aI.value,alm_f:+aF.value})}),st,
+el("h3",{},"Não vou atender"),el("p",{},el("small",{},"Escolha a data. Horários já marcados no período são cancelados.")),data,el("div",{className:"two"},el("label",{},"Das",bi),el("label",{},"Até",bf)),
+bt("Bloquear esse período","main",()=>bloqueia(+bi.value,+bf.value)),bt("Cancelar o dia inteiro","main",()=>bloqueia(0,1440)),er,
+...bl.map(b=>el("div",{className:"card two"},el("span",{},br(b.d)+" · "+(b.i===0&&b.f===1440?"dia inteiro":hm(b.i)+" às "+hm(b.f))),bt("Liberar","",async()=>{try{ok(await db.from("bloqueios").delete().eq("id",b.id));await carregaAdmin()}catch(e){return falhou(e)}painel("agenda");aviso("Horário liberado",br(b.d)+" voltou para a agenda.")})))]}
+
+function resumo(){const n=new Date(),mesAtual=iso(n).slice(0,7),agora=iso(n)+" "+hm(n.getHours()*60+n.getMinutes());
+const l=AG.filter(a=>a.d.startsWith(mesAtual)),fim=a=>a.d+" "+hm(a.m+a.dur),feitos=l.filter(a=>fim(a)<=agora),prev=l.filter(a=>fim(a)>agora);
+const soma=x=>x.reduce((t,a)=>t+(a.val||0),0),cont={};feitos.forEach(a=>(a.sv||[a.serv]).forEach(s=>cont[s]=(cont[s]||0)+1));
+const top=Object.entries(cont).sort((a,b)=>b[1]-a[1]);
+return[el("h3",{},"Resumo de "+n.toLocaleDateString("pt-BR",{month:"long"})),
+el("div",{className:"card"},el("b",{},real(soma(feitos))),el("div",{},feitos.length+" atendimento(s) realizado(s)")),
+el("div",{className:"card"},el("b",{},real(soma(prev))),el("div",{},prev.length+" ainda agendado(s)")),
+el("h3",{},"Procedimentos que saíram"),...(top.length?top.map(([s,q])=>el("div",{className:"card"},el("b",{},s+" · "+q+"x"),el("div",{className:"barra"},el("i",{style:`width:${q/top[0][1]*100}%`})))):[el("small",{},"Nenhum atendimento concluído neste mês.")]),
+el("p",{},el("small",{},"Todo horário que já passou e não foi cancelado conta como realizado."))]}
+inicio();
+try{db=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){falhou(e)}
+</script></body></html>
